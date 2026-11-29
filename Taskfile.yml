@@ -117,11 +117,14 @@ tasks:
     requires:
       vars:
         - VERSION
+    # Pass VERSION as an environment variable instead of templating it into the
+    # script, so that its value is never parsed as shell code.
+    env:
+      VERSION: '{{.VERSION}}'
     cmds:
       - |
         set -e
 
-        VERSION="{{.VERSION}}"
         BRANCH=$(git rev-parse --abbrev-ref HEAD)
         CURRENT_VERSION=$(grep -oP 'VERSION = "\K[^"]+' {{.VERSION_FILE}})
 
