@@ -13,6 +13,13 @@ Gem::Specification.new do |s|
   s.summary     = "It supports the domain of Domain Driven Design."
   s.description = "It generate the domain of Domain Driven Design."
   s.license     = "MIT"
+
+  s.metadata = {
+    "homepage_uri"          => s.homepage,
+    "source_code_uri"       => "https://github.com/masoo/ddd_domain",
+    "bug_tracker_uri"       => "https://github.com/masoo/ddd_domain/issues",
+    "rubygems_mfa_required" => "true"
+  }
   s.required_ruby_version = ">= 3.2.0"
 
   s.files = Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.rdoc"]
