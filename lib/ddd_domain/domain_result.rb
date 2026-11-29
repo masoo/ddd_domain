@@ -10,6 +10,11 @@ module DddDomain
   # - exception: the original exception behind an unexpected failure (for
   #              logging and diagnostics; do not branch business logic on it)
   #
+  # The exception is never exposed by #to_h (and therefore by #as_json /
+  # #to_json under ActiveSupport), and #inspect shows only its class, so that
+  # internal error details do not leak into responses or logs by accident.
+  # Read #exception explicitly when you need it.
+  #
   # @example
   #   result = DddDomain::DomainResult.failure("The order is already shipped")
   #   result.failure? # => true
@@ -35,6 +40,23 @@ module DddDomain
     # @return [Boolean] true if the operation failed
     def failure?
       !success
+    end
+
+    # @return [Hash] the attributes except +exception+
+    def to_h(&block)
+      hash = { success: success, message: message }
+      block ? hash.to_h(&block) : hash
+    end
+
+    # @return [String] a representation that shows only the class of +exception+
+    def inspect
+      exception_text = exception.nil? ? "nil" : "#<#{exception.class}>"
+      "#<data #{self.class} success=#{success.inspect}, message=#{message.inspect}, exception=#{exception_text}>"
+    end
+    alias_method :to_s, :inspect
+
+    def pretty_print(q)
+      q.text(inspect)
     end
   end
 end
