@@ -1,4 +1,5 @@
 require "minitest/autorun"
+require "pp"
 require "ddd_domain"
 
 class DddDomain::DomainResultTest < Minitest::Test
@@ -45,5 +46,30 @@ class DddDomain::DomainResultTest < Minitest::Test
 
   def test_results_are_immutable
     assert DddDomain::DomainResult.success.frozen?
+  end
+
+  def test_to_h_does_not_expose_the_exception
+    result = DddDomain::DomainResult.failure("x", exception: RuntimeError.new("secret"))
+
+    assert_equal({ success: false, message: "x" }, result.to_h)
+    assert_equal({ "success" => false, "message" => "x" }, result.to_h { |k, v| [k.to_s, v] })
+  end
+
+  def test_inspect_shows_only_the_exception_class
+    result = DddDomain::DomainResult.failure("x", exception: RuntimeError.new("secret"))
+
+    assert_equal '#<data DddDomain::DomainResult success=false, message="x", exception=#<RuntimeError>>', result.inspect
+    assert_equal result.inspect, result.to_s
+    refute_includes PP.pp(result, +""), "secret"
+    assert_includes DddDomain::DomainResult.success.inspect, "exception=nil"
+  end
+
+  def test_pattern_matching_still_reaches_the_exception
+    error = RuntimeError.new("secret")
+
+    case DddDomain::DomainResult.failure(exception: error)
+    in { success: false, exception: RuntimeError => e }
+      assert_same error, e
+    end
   end
 end
