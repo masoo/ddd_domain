@@ -8,7 +8,6 @@ Add to your Gemfile:
 
 ```ruby
 gem "ddd_domain", "~> 1.5" # for rails 8.1.x
-gem "ddd_domain", "~> 1.4" # for rails 8.0.x
 ```
 
 Run the `bundle` command to install.
