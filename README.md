@@ -2,6 +2,21 @@
 
 [![Gem Version](https://badge.fury.io/rb/ddd_domain.svg)](https://badge.fury.io/rb/ddd_domain)
 
+## End of life
+
+**ddd_domain 1.4.x has reached end of life and is no longer maintained.**
+
+Rails 8.0.x is no longer supported by the Rails team, so this branch has been
+frozen. 1.4.14 is the final release; no further bug fixes or dependency
+updates will be published.
+
+Already published 1.4.x versions remain available on RubyGems, so existing
+Gemfiles keep working. For a maintained version, upgrade Rails and switch to:
+
+```ruby
+gem "ddd_domain", "~> 1.5" # for rails 8.1.x
+```
+
 ## Installation
 
 Add to your Gemfile:
